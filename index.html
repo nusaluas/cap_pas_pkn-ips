@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PENLAIAN AKHIR SEMESTER - PKN & IPS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --yellow: #FCE100;
+            --pink: #E5007E;
+            --black: #111111;
+            --white: #FFFFFF;
+            --cyan: #00FFFF;
+            --orange: #FF5E00;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        ::selection { background: var(--cyan); color: var(--black); }
+
+        body {
+            background-color: var(--pink);
+            background-image: linear-gradient(135deg, var(--pink) 0%, var(--orange) 100%);
+            font-family: 'Space Mono', monospace;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--black);
+        }
+
+        .app-container {
+            background-color: var(--yellow);
+            border: 8px solid var(--black);
+            width: 100%;
+            max-width: 1100px;
+            box-shadow: 20px 20px 0px var(--black);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER */
+        header {
+            padding: 30px;
+            text-align: center;
+            border-bottom: 8px solid var(--black);
+            background: url('data:image/svg+xml;utf8,<svg width="20" height="20" xmlns="http://www.w3.org/2000/svg"><circle cx="2" cy="2" r="2" fill="black"/></svg>');
+        }
+        
+        .header-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            line-height: 0.9;
+            background-color: var(--yellow);
+            display: inline-block;
+            padding: 0 10px;
+            transform: rotate(-2deg);
+        }
+
+        .header-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            background-color: var(--black);
+            color: var(--cyan);
+            display: inline-block;
+            padding: 5px 15px;
+            margin-top: 10px;
+            transform: rotate(1deg);
+        }
+
+        /* NAVIGASI TAB */
+        .brutal-nav {
+            display: flex;
+            flex-wrap: wrap;
+            border-bottom: 8px solid var(--black);
+            background-color: var(--white);
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            background: none;
+            border: none;
+            border-right: 8px solid var(--black);
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+        .tab-btn:last-child { border-right: none; }
+        
+        .tab-btn:hover { background-color: var(--pink); color: var(--white); }
+        .tab-btn.active {
+            background-color: var(--black);
+            color: var(--yellow);
+            box-shadow: inset 0px 5px 0px var(--cyan);
+        }
+
+        /* AREA KONTEN */
+        .tab-content {
+            display: none;
+            padding: 30px;
+            background-color: var(--white);
+            flex-grow: 1;
+        }
+        .tab-content.active { display: block; animation: smashIn 0.2s cubic-bezier(0.25, 1, 0.5, 1); }
+
+        @keyframes smashIn {
+            0% { transform: scale(0.95) translateY(20px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        /* TYPOGRAPHY DALAM KONTEN */
+        h2.section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3rem;
+            background-color: var(--black);
+            color: var(--white);
+            padding: 10px;
+            display: inline-block;
+            margin-bottom: 20px;
+            box-shadow: 5px 5px 0px var(--pink);
+        }
+
+        h3 { font-family: 'Oswald', sans-serif; font-size: 1.8rem; margin: 25px 0 15px 0; border-bottom: 4px solid var(--black); display: inline-block; }
+        p { margin-bottom: 15px; line-height: 1.6; font-size: 1.1rem; }
+        
+        .reading-box {
+            background-color: #f0f0f0;
+            border: 4px dashed var(--black);
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            border: 6px solid var(--black);
+            margin-bottom: 20px;
+            box-shadow: 8px 8px 0px var(--cyan);
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* PILIHAN GANDA STYLES + LAYOUT */
+        .pg-layout {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        .pg-sidebar {
+            flex: 0 0 280px;
+            background-color: var(--yellow);
+            border: 6px solid var(--black);
+            padding: 20px;
+            box-shadow: 6px 6px 0px var(--black);
+        }
+
+        .pg-sidebar h3 {
+            margin: 0 0 15px 0;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            border-bottom: none;
+            display: block;
+            text-align: center;
+            background-color: var(--black);
+            color: var(--yellow);
+            padding: 5px;
+        }
+
+        .grid-nav {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+        }
+
+        .grid-btn {
+            background-color: var(--white);
+            border: 3px solid var(--black);
+            padding: 10px 0;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.2rem;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.1s;
+        }
+
+        .grid-btn:hover { background-color: var(--cyan); transform: translate(2px, 2px); box-shadow: 2px 2px 0px var(--black); }
+        .grid-btn.answered { background-color: var(--pink); color: var(--white); }
+        .grid-btn.active { 
+            background-color: var(--cyan); 
+            color: var(--black); 
+            border-color: var(--black); 
+            box-shadow: inset 0 0 0 3px var(--black);
+            transform: scale(1.1);
+            font-weight: bold;
+            z-index: 2;
+        }
+
+        .pg-main {
+            flex: 1;
+            min-width: 0; 
+        }
+
+        .quiz-status { font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; color: var(--pink); margin-bottom: 20px; }
+        #question-text { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: bold; margin-bottom: 20px; }
+        .options-grid { display: grid; grid-template-columns: 1fr; gap: 15px; }
+        
+        .option-btn {
+            background-color: var(--white); border: 4px solid var(--black);
+            padding: 15px; font-family: 'Space Mono', monospace; font-size: 1.1rem;
+            font-weight: bold; cursor: pointer; text-align: left;
+            box-shadow: 4px 4px 0px var(--black); transition: all 0.1s;
+        }
+        .option-btn:hover { background-color: var(--yellow); transform: translate(2px, 2px); box-shadow: 2px 2px 0px var(--black); }
+
+        .option-btn.selected {
+            background-color: var(--cyan);
+            border-color: var(--pink);
+            color: var(--black);
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px var(--black);
+        }
+
+        .pg-nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .nav-btn {
+            background-color: var(--black); color: var(--yellow);
+            border: 4px solid var(--black); padding: 12px 25px;
+            font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem;
+            cursor: pointer; text-transform: uppercase;
+            box-shadow: 6px 6px 0px var(--pink);
+            transition: all 0.1s;
+        }
+
+        .nav-btn:hover:not(:disabled) { background-color: var(--pink); color: var(--white); transform: translate(2px, 2px); box-shadow: 4px 4px 0px var(--black); }
+        .nav-btn:disabled { background-color: #cccccc; color: #888888; border-color: #888888; box-shadow: none; cursor: not-allowed; }
+
+        /* FORM ISIAN & URAIAN */
+        .form-group { margin-bottom: 25px; }
+        .form-group label { display: block; font-weight: bold; margin-bottom: 8px; font-family: 'Oswald', sans-serif; font-size: 1.2rem; }
+        
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 15px;
+            border: 4px solid var(--black);
+            background-color: #fff;
+            font-family: 'Space Mono', monospace;
+            font-size: 1rem;
+            box-shadow: 4px 4px 0px var(--black);
+        }
+        input[type="text"]:focus, textarea:focus {
+            outline: none;
+            background-color: var(--yellow);
+        }
+
+        .isian-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .table-responsive { overflow-x: auto; margin-bottom: 30px; }
+        .brutal-table { width: 100%; min-width: 600px; border-collapse: collapse; }
+        .brutal-table th, .brutal-table td {
+            border: 4px solid var(--black);
+            padding: 12px;
+            text-align: left;
+        }
+        .brutal-table th { background-color: var(--black); color: var(--white); font-family: 'Oswald'; }
+        .brutal-table tr:nth-child(even) { background-color: #e0e0e0; }
+
+        .radio-cell { text-align: center !important; }
+        input[type="radio"] { transform: scale(1.5); accent-color: var(--pink); cursor: pointer; }
+
+        .submit-btn {
+            background-color: var(--black); color: var(--cyan);
+            border: 4px solid var(--cyan); padding: 15px 30px;
+            font-family: 'Bebas Neue', sans-serif; font-size: 2rem;
+            cursor: pointer; width: 100%; text-transform: uppercase;
+            box-shadow: 8px 8px 0px var(--pink); margin-top: 20px;
+        }
+        .submit-btn:hover { background-color: var(--cyan); color: var(--black); border-color: var(--black); }
+
+        .marquee-container {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 15px 0;
+            border-top: 8px solid var(--white);
+            font-family: 'Space Mono', monospace;
+            text-transform: uppercase;
+            font-weight: bold;
+            overflow: hidden;
+            white-space: nowrap;
+            width: 100%;
+            position: relative;
+        }
+
+        .marquee-text {
+            display: inline-block;
+            padding-left: 100%;
+            animation: scroll-left 20s linear infinite;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+        }
+
+        @keyframes scroll-left {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .brutal-img {
+            width: 100%;
+            height: auto;
+            border: 6px solid var(--black);
+            box-shadow: 8px 8px 0px var(--cyan);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .final-submit-btn {
+            background-color: var(--orange);
+            color: var(--black);
+            font-size: clamp(1.5rem, 4vw, 3rem);
+            padding: 30px;
+            border: 8px solid var(--black);
+            box-shadow: 15px 15px 0px var(--pink);
+            margin-top: 40px;
+            width: 100%;
+            font-family: 'Bebas Neue', sans-serif;
+            cursor: pointer;
+            transition: all 0.1s;
+            text-transform: uppercase;
+        }
+        .final-submit-btn:hover {
+            background-color: var(--cyan);
+            transform: translate(5px, 5px);
+            box-shadow: 10px 10px 0px var(--black);
+        }
+
+        #identitas-screen {
+            padding: 60px 20px;
+            text-align: center;
+            background-color: var(--white);
+        }
+        .identitas-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(4rem, 10vw, 7rem);
+            color: var(--black);
+            background-color: var(--cyan);
+            display: inline-block;
+            padding: 10px 30px;
+            transform: rotate(-3deg);
+            border: 8px solid var(--black);
+            box-shadow: 15px 15px 0px var(--pink);
+            margin-bottom: 40px;
+        }
+        #user-badge {
+            background-color: var(--black);
+            color: var(--yellow);
+            font-family: 'Space Mono', monospace;
+            padding: 10px 20px;
+            font-weight: bold;
+            border-bottom: 8px solid var(--white);
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            text-transform: uppercase;
+        }
+
+        @media (min-width: 768px) {
+            .options-grid { grid-template-columns: 1fr 1fr; }
+        }
+        
+        @media (max-width: 900px) {
+            .pg-layout { flex-direction: column-reverse; }
+            .pg-sidebar { flex: none; width: 100%; margin-top: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <header>
+            <div class="header-title">PENILAIAN AKHIR SEMESTER - IPS/PKn</div>
+            <div class="header-subtitle">SMP BILINGUAL CAHAYA ANAK PAPUA</div>
+        </header>
+
+        <div id="user-badge">
+            <span id="badge-nama">SISWA: -</span>
+            <span id="badge-kelas">KELAS: -</span>
+        </div>
+
+        <!-- LAYAR IDENTITAS (LOGIN) -->
+        <section id="identitas-screen">
+            <h1 class="identitas-title">SIAPA KAMU?!</h1>
+            <p style="font-size: 1.2rem; font-weight: bold; margin-bottom: 30px;">Isi identitasmu sebelum memulai tes hari ini.</p>
+            
+            <div class="form-group" style="text-align: left; max-width: 500px; margin: 0 auto 20px;">
+                <label>NAMA LENGKAP:</label>
+                <input type="text" id="input-nama" placeholder="Ketik nama lengkapmu..." required>
+            </div>
+            
+            <div class="form-group" style="text-align: left; max-width: 500px; margin: 0 auto 30px;">
+                <label>KELAS:</label>
+                <input type="text" id="input-kelas" placeholder="Ketik kelasmu di sini (misal: Kelas VII)..." required>
+            </div>
+            
+            <button class="submit-btn" style="max-width: 500px;" onclick="mulaiAplikasi()">MASUK KE AREA KUIS</button>
+        </section>
+
+        <nav class="brutal-nav" id="app-nav" style="display: none;">
+            <button class="tab-btn active" onclick="openTab(event, 'tab-materi')">MATERI & VIDEO</button>
+            <button class="tab-btn" onclick="openTab(event, 'tab-pg')">PILIHAN GANDA</button>
+            <button class="tab-btn" onclick="openTab(event, 'tab-isian')">ISIAN</button>
+            <button class="tab-btn" onclick="openTab(event, 'tab-uraian')">URAIAN</button>
+            <button class="tab-btn" onclick="openTab(event, 'tab-selesai')" style="background-color: var(--black); color: var(--yellow);">SELESAI</button>
+        </nav>
+
+        <main id="app-main" style="display: none;">
+            <!-- TAB: MATERI -->
+            <section id="tab-materi" class="tab-content active">
+                <h2 class="section-title">BACAAN WAJIB</h2>
+                
+                <h3>BACAAN 1: Kerja Sama Membawa Keberhasilan</h3>
+                <div class="reading-box">
+                    <p>Di SMP Cahaya Anak Papua, para siswa mendapat tugas dari guru untuk membuat taman kecil di halaman sekolah. Tugas itu harus diselesaikan bersama dalam waktu satu minggu. Setiap kelompok diberi tanggung jawab yang berbeda, seperti menyiapkan tanah, menanam bunga, dan membuat pagar sederhana dari bambu.</p>
+                    <p>Pada hari pertama, beberapa siswa ingin bekerja sendiri karena merasa mampu menyelesaikan tugas dengan cepat. Namun, setelah beberapa jam bekerja, mereka mulai kelelahan dan pekerjaan belum juga selesai. Mereka menyadari bahwa tugas tersebut terlalu berat jika dikerjakan sendirian.</p>
+                    <p>Keesokan harinya, seluruh anggota kelompok berkumpul dan membagi tugas sesuai kemampuan masing-masing. Ada yang membawa alat berkebun, ada yang menggali tanah, dan ada yang menanam bibit bunga. Mereka bekerja dengan semangat dan saling membantu ketika ada teman yang kesulitan.</p>
+                    <p>Saat proses pengerjaan berlangsung, mereka juga belajar untuk saling menghargai pendapat. Ketika terjadi perbedaan ide tentang letak tanaman, mereka berdiskusi dengan baik hingga menemukan solusi yang disetujui bersama. Suasana kerja menjadi lebih menyenangkan dan tidak ada yang merasa dirugikan.</p>
+                    <p>Beberapa hari kemudian, taman sekolah mulai terlihat indah. Bunga-bunga tumbuh rapi, jalan setapak tersusun dengan baik, dan pagar bambu berdiri kokoh. Hasil yang mereka capai jauh lebih baik dibandingkan jika dikerjakan oleh satu atau dua orang saja.</p>
+                    <p>Guru memuji kerja keras seluruh kelompok. Beliau menjelaskan bahwa keberhasilan taman tersebut bukan hanya karena keterampilan siswa, tetapi juga karena adanya kerja sama yang baik. Setiap anggota telah memberikan kontribusi sesuai kemampuannya.</p>
+                    <p>Dari pengalaman itu, para siswa SMP Cahaya Anak Papua memahami bahwa kerja sama sangat penting dalam kehidupan sehari-hari. Dengan bekerja bersama, pekerjaan menjadi lebih ringan, tujuan lebih mudah dicapai, dan hubungan antaranggota menjadi semakin erat. Kerja sama mengajarkan kita untuk saling membantu, menghargai, dan bertanggung jawab demi kebaikan bersama.</p>
+                </div>
+
+                <h3>BACAAN 2: Bakar Batu, Tradisi Gotong Royong Masyarakat Papua</h3>
+                <div class="reading-box">
+                    <p>Di sebuah kampung di Papua, masyarakat sedang bersiap mengadakan tradisi Bakar Batu. Tradisi ini biasanya dilakukan untuk merayakan peristiwa penting, seperti panen, pernikahan, penyambutan tamu, atau ungkapan syukur atas berbagai berkat yang diterima. Sejak pagi hari, warga kampung berkumpul untuk mempersiapkan segala kebutuhan acara.</p>
+                    <p>Setiap orang memiliki tugas yang berbeda. Para pria mencari batu, mengumpulkan kayu bakar, dan menyiapkan tempat untuk memasak. Sementara itu, para perempuan menyiapkan berbagai bahan makanan seperti ubi, sayuran, dan daging. Semua pekerjaan dilakukan bersama-sama tanpa mengharapkan imbalan.</p>
+                    <p>Anak-anak dan remaja juga ikut membantu sesuai kemampuan mereka. Ada yang mengumpulkan daun untuk membungkus makanan, ada yang membantu membawa bahan makanan, dan ada pula yang membersihkan area sekitar. Kehadiran mereka membuat pekerjaan menjadi lebih cepat selesai dan suasana terasa lebih meriah.</p>
+                    <p>Ketika semua persiapan selesai, batu-batu dipanaskan hingga sangat panas. Setelah itu, makanan disusun secara berlapis bersama batu panas dan ditutup dengan daun. Proses ini membutuhkan kerja sama yang baik karena banyak orang harus bekerja secara bersamaan agar makanan dapat matang dengan sempurna.</p>
+                    <p>Sambil menunggu makanan matang, warga berkumpul, berbincang, dan mempererat hubungan persaudaraan. Mereka saling bertukar cerita serta menikmati kebersamaan yang jarang ditemukan dalam kehidupan sehari-hari yang sibuk. Tradisi ini menjadi kesempatan untuk memperkuat hubungan antaranggota masyarakat.</p>
+                    <p>Setelah makanan matang, seluruh warga menikmati hidangan bersama-sama. Tidak ada perbedaan antara tua dan muda, kaya dan miskin. Semua duduk bersama dan menikmati hasil kerja keras yang telah dilakukan secara gotong royong sejak pagi hari.</p>
+                    <p>Melalui tradisi Bakar Batu, masyarakat Papua menunjukkan pentingnya kerja sama, kebersamaan, dan saling membantu. Tradisi ini tidak hanya menjadi cara memasak makanan, tetapi juga menjadi simbol persatuan dan gotong royong yang terus diwariskan dari generasi ke generasi.</p>
+                </div>
+
+                <h2 class="section-title" style="margin-top: 20px;">MATERI VIDEO</h2>
+                <p>Tonton video ini sebelum mengerjakan bagian Uraian.</p>
+                
+                <h3>Video 1: Kunci Keberhasilan Menyusun Taktik</h3>
+                <div class="video-container"><iframe src="https://www.youtube.com/embed/s1SQHqyyQe8" allowfullscreen></iframe></div>
+                
+                <h3>Video 2: Budaya Gotong Royong Suku Bangsa</h3>
+                <div class="video-container"><iframe src="https://www.youtube.com/embed/xXqOBHW8deA" allowfullscreen></iframe></div>
+                
+                <h3>Video 3: Adit & Bang Jarwo</h3>
+                <div class="video-container"><iframe src="https://www.youtube.com/embed/lP0us35EU_s" allowfullscreen></iframe></div>
+            </section>
+
+            <!-- TAB: PILIHAN GANDA -->
+            <section id="tab-pg" class="tab-content">
+                <h2 class="section-title">PILIHAN GANDA (40 SOAL)</h2>
+                
+                <div class="pg-wrapper" id="pg-wrapper">
+                    <div class="pg-layout">
+                        <!-- GRID NAVIGASI SIDEBAR -->
+                        <div class="pg-sidebar">
+                            <h3>PETA SOAL</h3>
+                            <div class="grid-nav" id="grid-nav">
+                                <!-- Tombol akan di-generate JS -->
+                            </div>
+                        </div>
+
+                        <!-- AREA KUIS UTAMA -->
+                        <div class="pg-main" id="pg-quiz-area">
+                            <div class="quiz-status" id="pg-status">SOAL 1 / 40</div>
+                            <div id="question-text">Memuat pertanyaan...</div>
+                            <div class="options-grid" id="options-container">
+                                <!-- Options injected by JS -->
+                            </div>
+                            <div class="pg-nav-buttons">
+                                <button id="btn-back" class="nav-btn" onclick="prevPG()">KEMBALI</button>
+                                <button id="btn-next" class="nav-btn" onclick="nextPG()">SELANJUTNYA</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HASIL (Dibuat Rahasia dari Siswa) -->
+                <div id="pg-result-area" style="display: none; text-align: center; padding: 40px; background: var(--black); color: var(--white); border: 8px solid var(--cyan);">
+                    <h2 style="font-family: 'Bebas Neue'; font-size: 4rem; color: var(--yellow);">PILIHAN GANDA SELESAI!</h2>
+                    <p style="font-size: 1.5rem; font-weight: bold; margin: 20px 0;">Data akan dikalkulasi oleh server di akhir.</p>
+                    <button class="submit-btn" onclick="resetPG()">PERIKSA KEMBALI JAWABAN</button>
+                </div>
+            </section>
+
+            <!-- TAB: ISIAN -->
+            <section id="tab-isian" class="tab-content">
+                <h2 class="section-title">ISIAN SINGKAT</h2>
+                
+                <!-- BAGIAN A: PETA (15 SOAL LENGKAP) -->
+                <h3>BAGIAN A: PETA JAWA & BANTEN</h3>
+                <img src="https://r.mobirisesite.com/364510/assets/images/peta-jawa-barat-banten-202606112339-1376x768.jpg?v=1WxHUT" alt="Peta Jawa Barat dan Banten" class="brutal-img">
+                <p>Sebutkan 15 nama Kota/Kabupaten berdasarkan angka pada peta:</p>
+                <div class="isian-grid">
+                    <div class="form-group"><label>1.</label><input type="text"></div>
+                    <div class="form-group"><label>2.</label><input type="text"></div>
+                    <div class="form-group"><label>3.</label><input type="text"></div>
+                    <div class="form-group"><label>4.</label><input type="text"></div>
+                    <div class="form-group"><label>5.</label><input type="text"></div>
+                    <div class="form-group"><label>6.</label><input type="text"></div>
+                    <div class="form-group"><label>7.</label><input type="text"></div>
+                    <div class="form-group"><label>8.</label><input type="text"></div>
+                    <div class="form-group"><label>9.</label><input type="text"></div>
+                    <div class="form-group"><label>10.</label><input type="text"></div>
+                    <div class="form-group"><label>11.</label><input type="text"></div>
+                    <div class="form-group"><label>12.</label><input type="text"></div>
+                    <div class="form-group"><label>13.</label><input type="text"></div>
+                    <div class="form-group"><label>14.</label><input type="text"></div>
+                    <div class="form-group"><label>15.</label><input type="text"></div>
+                </div>
+
+                <!-- BAGIAN B: BENAR SALAH (15 SOAL LENGKAP dengan Atribut Value) -->
+                <h3>BAGIAN B: BENAR ATAU SALAH</h3>
+                <div class="table-responsive">
+                    <table class="brutal-table">
+                        <tr><th>No</th><th>Pernyataan</th><th>Benar</th><th>Salah</th></tr>
+                        <tr><td>1</td><td>Pulau Jawa merupakan pulau terpadat penduduk di Indonesia.</td>
+                            <td class="radio-cell"><input type="radio" name="bs1" value="Benar"></td><td class="radio-cell"><input type="radio" name="bs1" value="Salah"></td></tr>
+                        <tr><td>2</td><td>Luas Pulau Jawa sekitar 128.297 kilometer persegi.</td>
+                            <td class="radio-cell"><input type="radio" name="bs2" value="Benar"></td><td class="radio-cell"><input type="radio" name="bs2" value="Salah"></td></tr>
+                        <tr><td>3</td><td>Pulau Jawa memiliki jumlah penduduk kurang dari 50 juta jiwa.</td>
+                            <td class="radio-cell"><input type="radio" name="bs3" value="Benar"></td><td class="radio-cell"><input type="radio" name="bs3" value="Salah"></td></tr>
+                        <tr><td>4</td><td>Jakarta, Surabaya, Bandung, dan Yogyakarta merupakan kota-kota penting di Pulau Jawa.</td>
+                            <td class="radio-cell"><input type="radio" name="bs4" value="Benar"></td><td class="radio-cell"><input type="radio" name="bs4" value="Salah"></td></tr>
+                        <tr><td>5</td><td>Pulau Jawa terletak di antara Samudra Pasifik dan Laut Sulawesi.</td>
+                            <td class="radio-cell"><input type="radio" name="bs5" value="Benar"></td><td class="radio-cell"><input type="radio" name="bs5" value="Salah"></td></tr>
+                        <tr><td>6</td><td>Aktivitas vulkanik di Pulau Jawa membantu menyuburkan tanah untuk pertanian.</td>
+                            <td class="radio-cell"><input type="radio" name="bs6" value="Benar"></td><td class="radio-cell"><input type="radio" name="bs6" value="Salah"></td></tr>
+                        <tr><td>7</td><td>Komoditas pertanian utama di Jawa antara lain padi, teh, kopi, dan cengkeh.</td>
+                            <td class="radio-cell"><input type="radio" name="bs7" value="Benar"></td><td class="radio-cell"><input type="radio" name="bs7" value="Salah"></td></tr>
+                        <tr><td>8</td><td>Candi Borobudur dan Candi Prambanan berada di Pulau Jawa.</td>
+                            <td class="radio-cell"><input type="radio" name="bs8" value="Benar"></td><td class="radio-cell"><input type="radio" name="bs8" value="Salah"></td></tr>
+                        <tr><td>9</td><td>Wayang kulit, batik, dan gamelan merupakan bagian dari seni tradisional yang berkembang di Jawa.</td>
+                            <td class="radio-cell"><input type="radio" name="bs9" value="Benar"></td><td class="radio-cell"><input type="radio" name="bs9" value="Salah"></td></tr>
+                        <tr><td>10</td><td>Pulau Jawa merupakan pusat ekonomi Indonesia.</td>
+                            <td class="radio-cell"><input type="radio" name="bs10" value="Benar"></td><td class="radio-cell"><input type="radio" name="bs10" value="Salah"></td></tr>
+                        <tr><td>11</td><td>Bandung dikenal sebagai pusat teknologi dan pendidikan yang terus berkembang.</td>
+                            <td class="radio-cell"><input type="radio" name="bs11" value="Benar"></td><td class="radio-cell"><input type="radio" name="bs11" value="Salah"></td></tr>
+                        <tr><td>12</td><td>Gunung Merapi merupakan salah satu gunung berapi aktif yang berada di Pulau Jawa.</td>
+                            <td class="radio-cell"><input type="radio" name="bs12" value="Benar"></td><td class="radio-cell"><input type="radio" name="bs12" value="Salah"></td></tr>
+                        <tr><td>13</td><td>Gunung Semeru adalah puncak tertinggi di Pulau Jawa.</td>
+                            <td class="radio-cell"><input type="radio" name="bs13" value="Benar"></td><td class="radio-cell"><input type="radio" name="bs13" value="Salah"></td></tr>
+                        <tr><td>14</td><td>Candi Borobudur merupakan candi Buddha terbesar di dunia.</td>
+                            <td class="radio-cell"><input type="radio" name="bs14" value="Benar"></td><td class="radio-cell"><input type="radio" name="bs14" value="Salah"></td></tr>
+                        <tr><td>15</td><td>Tol Trans-Jawa menghubungkan ujung barat hingga ujung timur Pulau Jawa.</td>
+                            <td class="radio-cell"><input type="radio" name="bs15" value="Benar"></td><td class="radio-cell"><input type="radio" name="bs15" value="Salah"></td></tr>
+                    </table>
+                </div>
+
+                <!-- BAGIAN C: FAKTA JAKARTA (10 SOAL LENGKAP) -->
+                <h3>BAGIAN C: FAKTA JAKARTA</h3>
+                <img src="https://r.mobirisesite.com/364510/assets/images/10-fakta-unik-jakarta-202606120007-1376x768.jpg?v=1WxH4X" alt="10 Fakta Unik Jakarta" class="brutal-img">
+                <div class="form-group"><label>1. Jakarta dijuluki sebagai kota yang cepat tenggelam akibat pengambilan air ____ secara berlebihan.</label><input type="text"></div>
+                <div class="form-group"><label>2. Wilayah Jakarta Raya (Jabodetabek) memiliki jumlah penduduk lebih dari ____ juta jiwa.</label><input type="text"></div>
+                <div class="form-group"><label>3. Julukan "The Big Durian" diberikan kepada Jakarta karena dianggap mirip dengan kota ____ di Amerika Serikat.</label><input type="text"></div>
+                <div class="form-group"><label>4. Monumen Nasional (Monas) memiliki tinggi sekitar ____ meter.</label><input type="text"></div>
+                <div class="form-group"><label>5. Salah satu makanan khas Jakarta yang disebutkan dalam infografik adalah Kerak ____.</label><input type="text"></div>
+                <div class="form-group"><label>6. Untuk mengurangi kemacetan, Jakarta menerapkan aturan lalu lintas ____.</label><input type="text"></div>
+                <div class="form-group"><label>7. Sistem Bus Rapid Transit (BRT) yang beroperasi di Jakarta dikenal dengan nama ____.</label><input type="text"></div>
+                <div class="form-group"><label>8. Jakarta merupakan hasil peleburan berbagai budaya, salah satunya budaya ____.</label><input type="text"></div>
+                <div class="form-group"><label>9. Kawasan Kota Tua Jakarta juga dikenal dengan nama ____ Lama.</label><input type="text"></div>
+                <div class="form-group"><label>10. Budaya asli Jakarta yang terkenal dengan boneka raksasa ikonik adalah budaya ____.</label><input type="text"></div>
+
+                <button class="submit-btn" onclick="saveDraft('Isian')">SIMPAN JAWABAN ISIAN</button>
+            </section>
+
+            <!-- TAB: URAIAN -->
+            <section id="tab-uraian" class="tab-content">
+                <h2 class="section-title">URAIAN ANALISIS VIDEO</h2>
+                
+                <!-- SOAL A: 3 SOAL LENGKAP -->
+                <h3>SOAL A (Berdasarkan Video Kunci Keberhasilan)</h3>
+                <div class="form-group">
+                    <label>1. Mengapa kerja sama (gotong royong) dianggap sebagai "senjata rahasia" yang sangat penting untuk menyukseskan acara festival 17 Agustus di sekolah?</label>
+                    <textarea rows="4" placeholder="Ketik analisismu di sini..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>2. Berdasarkan video, apa yang akan terjadi pada acara perlombaan 17 Agustus di sekolah jika di antara sesama panitia tidak ada kerja sama atau komunikasinya buruk?</label>
+                    <textarea rows="4" placeholder="Ketik analisismu di sini..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>3. Berikan 3 contoh kegiatan kerja sama dalam kehidupan sehari-hari di sekolah yang disebutkan di dalam video untuk membuktikan bahwa kita sebenarnya sudah terbiasa melakukan gotong royong!</label>
+                    <textarea rows="4" placeholder="1. ...&#10;2. ...&#10;3. ..."></textarea>
+                </div>
+
+                <!-- SOAL B: 3 SOAL LENGKAP -->
+                <h3>SOAL B (Berdasarkan Video Gotong Royong Suku)</h3>
+                <div class="form-group">
+                    <label>1. Jelaskan apa yang dimaksud dengan tradisi Beganjal di Kepulauan Riau dan sebutkan nilai-nilai sosial apa saja yang dapat dipetik dari pelaksanaan tradisi tersebut!</label>
+                    <textarea rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>2. Tradisi Ngayah di Bali merupakan bentuk gotong royong yang unik. Jelaskan dasar filosofi atau ajaran yang mendasari tradisi ini serta dalam bidang apa saja Ngayah bisa diterapkan!</label>
+                    <textarea rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>3. Bagaimana tradisi Hele Kambai Umbai di Pulau Papua memanfaatkan semangat gotong royong untuk memajukan daerahnya? Jelaskan tujuan dari kegiatan tersebut!</label>
+                    <textarea rows="4"></textarea>
+                </div>
+
+                <!-- SOAL C: 2 SOAL LENGKAP -->
+                <h3>SOAL C (Berdasarkan Video Adit & Bang Jarwo)</h3>
+                <div class="form-group">
+                    <label>1. Berdasarkan cerita tersebut, jelaskan mengapa bergotong royong dengan niat "mengharapkan hadiah" seperti Bang Jarwo justru bisa merugikan diri sendiri dan merusak kebersamaan antarwarga, dibandingkan dengan niat yang tulus seperti Adit!</label>
+                    <textarea rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>2. Jika kamu ditunjuk menjadi Ketua Kelas, berikan 2 ide atau cara yang seru dan mudah dilakukan agar teman-temanmu mau bekerja sama menjaga kebersihan lingkungan setiap hari secara sukarela (tanpa perlu dipaksa dan tanpa perlu diberi hadiah uang)! Jelaskan juga mengapa caramu itu bisa berhasil!</label>
+                    <textarea rows="5"></textarea>
+                </div>
+
+                <button class="submit-btn" onclick="saveDraft('Uraian')">SIMPAN JAWABAN URAIAN</button>
+            </section>
+
+            <!-- TAB: SELESAI (PENGUMPULAN MASTER) -->
+            <section id="tab-selesai" class="tab-content">
+                <h2 class="section-title">PENGUMPULAN AKHIR</h2>
+                <div style="text-align: center; margin-top: 20px; padding: 20px; border: 4px dashed var(--black); background: #f0f0f0;">
+                    <h3 style="font-size: 2.5rem; border: none; background: var(--pink); color: var(--white); padding: 15px 30px; transform: rotate(-2deg); display: inline-block;">APAKAH KAMU SUDAH YAKIN?</h3>
+                    <p style="font-size: 1.2rem; margin-top: 20px;">Pastikan kamu telah menjawab semua pertanyaan di tab <strong>PILIHAN GANDA</strong>, <strong>ISIAN</strong>, dan <strong>URAIAN</strong>.</p>
+                    <p style="font-size: 1.2rem; color: var(--black); font-weight: bold;">Jika sudah yakin, tekan tombol raksasa di bawah ini untuk mengirim lembar jawabanmu!</p>
+                    <button class="final-submit-btn" onclick="masterSubmit()">KUMPULKAN SEMUA JAWABAN!</button>
+                </div>
+            </section>
+        </main>
+        
+        <div class="marquee-container" id="app-marquee" style="display: none;">
+            <div class="marquee-text">
+                ⚠️ PERHATIAN: JAWAB DENGAN JUJUR! ⚠️ KERJA SAMA ITU PENTING, TAPI MENYONTEK ITU PERILAKU CURANG! ⚠️
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Siswa
+        let studentName = "";
+        let studentClass = "";
+
+        // Fungsi Mulai Aplikasi (Login Identitas)
+        function mulaiAplikasi() {
+            const nama = document.getElementById('input-nama').value.trim();
+            const kelas = document.getElementById('input-kelas').value.trim();
+
+            if (!nama || !kelas) {
+                alert("ISI DULU NAMA DAN KELASMU, JANGAN KABUR!");
+                return;
+            }
+
+            studentName = nama;
+            studentClass = kelas;
+
+            // Update Badge Info
+            document.getElementById('badge-nama').textContent = `SISWA: ${studentName}`;
+            document.getElementById('badge-kelas').textContent = `KELAS: ${studentClass}`;
+
+            // Transisi Tampilan
+            document.getElementById('identitas-screen').style.display = 'none';
+            document.getElementById('user-badge').style.display = 'flex';
+            document.getElementById('app-nav').style.display = 'flex';
+            document.getElementById('app-main').style.display = 'block';
+            document.getElementById('app-marquee').style.display = 'block';
+        }
+
+        // Logika Tab Navigasi
+        function openTab(evt, tabId) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(tabId).classList.add('active');
+            evt.currentTarget.classList.add('active');
+            
+            // Scroll sedikit ke atas agar nyaman
+            window.scrollTo({ top: document.querySelector('.brutal-nav').offsetTop, behavior: 'smooth' });
+        }
+
+        // Fungsi Simpan Sementara
+        function saveDraft(tipe) {
+            alert(`JAWABAN ${tipe.toUpperCase()} TELAH DISIMPAN SEMENTARA!\n\n(Jangan lupa klik tab 'SELESAI' untuk mengumpulkan semua jawaban di akhir).`);
+        }
+
+        // Fungsi Kalkulasi Skor
+        function calculateFinalScore() {
+            let finalScore = 0;
+            userAnswers.forEach((ans, idx) => {
+                if (ans === pgData[idx].a) finalScore++;
+            });
+            return finalScore;
+        }
+
+        // Fungsi Pengumpulan Master & Integrasi Server
+        function masterSubmit() {
+            const konfirmasi = confirm("PERINGATAN BRUTAL!\n\nApakah kamu benar-benar yakin ingin mengumpulkan seluruh jawaban sekarang? Tindakan ini tidak bisa dibatalkan!");
+            if (konfirmasi) {
+                // 1. Tampilkan status loading agar siswa tidak klik berkali-kali
+                const btnSubmit = document.querySelector('.final-submit-btn');
+                btnSubmit.textContent = "MENGIRIM DATA... JANGAN TUTUP HALAMAN!";
+                btnSubmit.disabled = true;
+                btnSubmit.style.backgroundColor = "#cccccc";
+                btnSubmit.style.transform = "none";
+                btnSubmit.style.boxShadow = "none";
+
+                const finalScore = calculateFinalScore();
+                
+                // --- PROSES MENGAMBIL DATA TULISAN SISWA (ISIAN & URAIAN) ---
+                // Mengambil semua input bertipe teks di dalam tab-isian
+                const allIsianTexts = document.querySelectorAll('#tab-isian input[type="text"]');
+                const isianA = Array.from(allIsianTexts).slice(0, 15).map(inp => inp.value.trim()); // 15 Soal Peta
+                const isianC = Array.from(allIsianTexts).slice(15, 25).map(inp => inp.value.trim()); // 10 Fakta Jakarta
+
+                // Mengambil jawaban Benar/Salah (Radio Button)
+                const isianB = []; 
+                for (let i = 1; i <= 15; i++) {
+                    const checked = document.querySelector(`input[name="bs${i}"]:checked`);
+                    isianB.push(checked ? checked.value : "Tidak dijawab");
+                }
+
+                // Mengambil semua text area di tab uraian
+                const uraianTexts = document.querySelectorAll('#tab-uraian textarea');
+                const uraianData = Array.from(uraianTexts).map(ta => ta.value.trim());
+
+                // 2. Siapkan payload data ke Spreadsheet
+                const payload = {
+                    nama: studentName,
+                    kelas: studentClass,
+                    jawabanPG: userAnswers,
+                    skorPG: finalScore,
+                    isianA: isianA,
+                    isianB: isianB,
+                    isianC: isianC,
+                    uraian: uraianData
+                };
+
+                // URL WEB APP ANDA YANG BARU
+                const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzVJptYUK9MF6EsZixDzAsNEWYvN0E4dBM4bIkQMzmXPw04t4sjJ09lWUuCrYGe4jyK/exec";
+
+                // 3. Eksekusi pengiriman data secara rahasia di latar belakang
+                fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8',
+                    },
+                    body: JSON.stringify(payload)
+                })
+                .then(response => response.json())
+                .then(data => {
+                    console.log("Respon Server:", data);
+                    // Sembunyikan nav dan ubah isi main untuk layar sukses
+                    document.querySelector('.brutal-nav').style.display = 'none';
+                    document.querySelector('#user-badge').style.display = 'none';
+                    document.querySelector('main').innerHTML = `
+                        <div style="text-align: center; padding: 60px 20px;">
+                            <h2 style="font-family: 'Bebas Neue'; font-size: clamp(4rem, 8vw, 6rem); color: var(--black); background: var(--cyan); display: inline-block; padding: 15px 40px; transform: rotate(2deg); border: 8px solid var(--black); box-shadow: 15px 15px 0px var(--pink);">BOOM! TUGAS TERKIRIM!</h2>
+                            <p style="font-size: 1.5rem; margin-top: 40px; font-weight: bold; font-family: 'Space Mono', monospace;">Selamat <span style="color: var(--pink);">${studentName}</span> (Kelas ${studentClass})!</p>
+                            <p style="font-size: 1.2rem; margin-top: 20px; font-weight: bold;">Semua jawaban Isian, Uraian, dan skor Pilihan Ganda telah diserahkan secara rahasia ke server guru.</p>
+                            <p style="font-size: 1.1rem; margin-top: 10px;">Silakan tutup aplikasi ini sekarang.</p>
+                        </div>
+                    `;
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                })
+                .catch(error => {
+                    // Jika gagal kirim (misal karena internet putus)
+                    console.error('Error:', error);
+                    alert("YAHH, TERJADI KESALAHAN SAAT MENGIRIM! Pastikan internetmu aktif lalu coba klik lagi.");
+                    
+                    // Kembalikan tombol ke semula
+                    btnSubmit.textContent = "KUMPULKAN SEMUA JAWABAN!";
+                    btnSubmit.disabled = false;
+                    btnSubmit.style.backgroundColor = "var(--orange)";
+                    btnSubmit.style.boxShadow = "15px 15px 0px var(--pink)";
+                });
+            }
+        }
+
+        // DATABASE 40 SOAL PILIHAN GANDA DARI PDF
+        const pgData = [
+            // BACAAN 1 (Soal 1-20)
+            { q: "1. Di sekolah mana cerita tersebut berlangsung?", o: ["SMP Harapan Bangsa", "SMP Cahaya Anak Papua", "SMA Cahaya Anak Papua", "SD Cahaya Papua"], a: 1 },
+            { q: "2. Apa tugas yang diberikan guru kepada para siswa?", o: ["Membersihkan kelas", "Membuat perpustakaan mini", "Membuat taman kecil di halaman sekolah", "Mengecat ruang kelas"], a: 2 },
+            { q: "3. Berapa lama waktu yang diberikan untuk menyelesaikan tugas tersebut?", o: ["Satu hari", "Tiga hari", "Lima hari", "Satu minggu"], a: 3 },
+            { q: "4. Setiap kelompok diberi tanggung jawab yang berbeda agar...", o: ["Saling bersaing", "Pekerjaan lebih teratur", "Cepat pulang", "Tidak perlu bekerja sama"], a: 1 },
+            { q: "5. Pada hari pertama, beberapa siswa ingin bekerja sendiri karena...", o: ["Tidak suka teman-temannya", "Ingin mendapat pujian guru", "Merasa mampu menyelesaikan tugas dengan cepat", "Tidak memahami tugas"], a: 2 },
+            { q: "6. Apa yang terjadi setelah mereka bekerja sendiri selama beberapa jam?", o: ["Pekerjaan selesai", "Mereka mendapat hadiah", "Mereka kelelahan dan pekerjaan belum selesai", "Guru membatalkan tugas"], a: 2 },
+            { q: "7. Apa yang disadari siswa setelah mencoba bekerja sendiri?", o: ["Tugas terlalu mudah", "Tugas terlalu berat jika dikerjakan sendirian", "Mereka tidak perlu bekerja", "Guru memberikan tugas yang salah"], a: 1 },
+            { q: "8. Kapan seluruh anggota kelompok mulai berkumpul dan membagi tugas?", o: ["Hari pertama", "Hari kedua", "Hari ketiga", "Hari terakhir"], a: 1 },
+            { q: "9. Salah satu tugas yang dilakukan siswa adalah ....", o: ["Menjual bunga", "Membuat gedung baru", "Menggali tanah", "Menulis laporan keuangan"], a: 2 },
+            { q: "10. Sikap yang ditunjukkan siswa saat bekerja adalah...", o: ["Bermalas-malasan", "Saling membantu", "Saling mengejek", "Saling menyalahkan"], a: 1 },
+            { q: "11. Apa yang dilakukan siswa ketika terjadi perbedaan pendapat?", o: ["Bertengkar", "Membiarkan masalah", "Berdiskusi dengan baik", "Melapor kepada orang tua"], a: 2 },
+            { q: "12. Perbedaan pendapat dalam cerita terjadi mengenai...", o: ["Warna seragam", "Jadwal pelajaran", "Letak tanaman", "Nama kelompok"], a: 2 },
+            { q: "13. Bagaimana suasana kerja setelah siswa berdiskusi?", o: ["Menegangkan", "Membosankan", "Menyedihkan", "Menyenangkan"], a: 3 },
+            { q: "14. Bagaimana kondisi taman setelah beberapa hari?", o: ["Tidak terawat", "Rusak karena hujan", "Mulai terlihat indah", "Belum selesai dikerjakan"], a: 2 },
+            { q: "15. Selain bunga yang tumbuh rapi, apa lagi yang terdapat di taman?", o: ["Kolam renang", "Jalan setapak dan pagar bambu", "Gedung baru", "Lapangan olahraga"], a: 1 },
+            { q: "16. Siapa yang memuji kerja keras para siswa?", o: ["Kepala desa", "Orang tua siswa", "Guru", "Penjaga sekolah"], a: 2 },
+            { q: "17. Menurut guru, keberhasilan taman tersebut disebabkan oleh...", o: ["Banyaknya alat yang digunakan", "Kerja sama yang baik", "Bantuan orang tua", "Cuaca yang mendukung"], a: 1 },
+            { q: "18. Setiap anggota kelompok memberikan ....", o: ["Uang sumbangan", "Kontribusi sesuai kemampuannya", "Hadiah kepada guru", "Perintah kepada teman"], a: 1 },
+            { q: "19. Apa manfaat kerja sama yang disebutkan dalam cerita?", o: ["Pekerjaan menjadi lebih ringan", "Menambah tugas baru", "Membuat pekerjaan lebih sulit", "Mengurangi jumlah teman"], a: 0 },
+            { q: "20. Nilai utama yang dapat dipetik dari cerita tersebut adalah ....", o: ["Persaingan", "Keberanian", "Kerja sama", "Kemandirian penuh"], a: 2 },
+            // BACAAN 2 (Soal 21-40)
+            { q: "21. Apa nama tradisi yang diceritakan dalam bacaan kedua?", o: ["Seren Taun", "Ngaben", "Bakar Batu", "Karapan Sapi"], a: 2 },
+            { q: "22. Tradisi Bakar Batu berasal dari daerah ....", o: ["Jawa Barat", "Papua", "Bali", "Sumatra Barat"], a: 1 },
+            { q: "23. Tradisi Bakar Batu biasanya dilakukan untuk ....", o: ["Bermain bersama", "Merayakan peristiwa penting", "Berjualan makanan", "Berlibur ke kota"], a: 1 },
+            { q: "24. Salah satu tujuan diadakannya tradisi Bakar Batu adalah sebagai ungkapan ....", o: ["Kesedihan", "Kemarahan", "Rasa syukur", "Kekecewaan"], a: 2 },
+            { q: "25. Kapan masyarakat mulai mempersiapkan acara Bakar Batu?", o: ["Siang hari", "Sore hari", "Malam hari", "Sejak pagi hari"], a: 3 },
+            { q: "26. Apa tugas para pria dalam persiapan Bakar Batu?", o: ["Menyiapkan pakaian adat", "Mengumpulkan batu dan kayu bakar", "Menghias rumah adat", "Menulis undangan"], a: 1 },
+            { q: "27. Siapa yang bertugas menyiapkan bahan makanan?", o: ["Para pria", "Kepala kampung", "Para perempuan", "Anak-anak"], a: 2 },
+            { q: "28. Bahan makanan yang disiapkan dalam tradisi Bakar Batu adalah...", o: ["Nasi goreng dan mi", "Ubi, sayuran, dan daging", "Roti dan susu", "Pizza dan pasta"], a: 1 },
+            { q: "29. Anak-anak dan remaja membantu dengan cara...", o: ["Menjadi pemimpin acara", "Mengumpulkan daun dan membawa bahan makanan", "Menjual makanan", "Mengundang wisatawan"], a: 1 },
+            { q: "30. Kehadiran anak-anak dan remaja membuat pekerjaan menjadi ....", o: ["Lebih sulit", "Terlambat selesai", "Lebih cepat selesai", "Tidak teratur"], a: 2 },
+            { q: "31. Sebelum digunakan untuk memasak, batu-batu harus...", o: ["Dicuci terlebih dahulu", "Dingin terlebih dahulu", "Dipanaskan hingga sangat panas", "Dicat warna-warni"], a: 2 },
+            { q: "32. Makanan dalam tradisi Bakar Batu disusun bersama ....", o: ["Pasir", "Batu panas", "Air panas", "Tanah liat"], a: 1 },
+            { q: "33. Setelah disusun bersama batu panas, makanan kemudian ....", o: ["Dibakar di atas api", "Digoreng", "Ditutup dengan daun", "Dimasukkan ke oven"], a: 2 },
+            { q: "34. Mengapa proses memasak memerlukan kerja sama yang baik?", o: ["Karena banyak orang harus bekerja bersama", "Karena hanya satu orang yang bekerja", "Karena makanan sedikit", "Karena tidak ada batu"], a: 0 },
+            { q: "35. Apa yang dilakukan warga sambil menunggu makanan matang?", o: ["Pulang ke rumah", "Bermain sepak bola", "Berbincang dan mempererat persaudaraan", "Tidur bersama"], a: 2 },
+            { q: "36. Tradisi Bakar Batu menjadi kesempatan untuk...", o: ["Mencari pekerjaan", "Memperkuat hubungan antaranggota masyarakat", "Mengumpulkan uang", "Membangun rumah"], a: 1 },
+            { q: "37. Setelah makanan matang, warga...", o: ["Menjual makanan tersebut", "Membawa pulang seluruh makanan", "Menikmati hidangan bersama-sama", "Menyimpan makanan"], a: 2 },
+            { q: "38. Dalam tradisi Bakar Batu, semua warga duduk bersama tanpa membedakan...", o: ["Hobi dan olahraga", "Usia, status ekonomi, dan kedudukan", "Warna pakaian", "Tempat tinggal"], a: 1 },
+            { q: "39. Nilai yang diajarkan melalui tradisi Bakar Batu adalah...", o: ["Persaingan dan kemenangan", "Kerja sama, kebersamaan, dan saling membantu", "Kemewahan dan kekayaan", "Kecepatan dan ketepatan"], a: 1 },
+            { q: "40. Pesan utama dari bacaan tersebut adalah...", o: ["Tradisi hanya dilakukan untuk hiburan", "Makanan lebih penting daripada kebersamaan", "Gotong royong dapat mempererat persatuan masyarakat", "Anak-anak tidak perlu terlibat"], a: 2 }
+        ];
+
+        let currentQIndex = 0;
+        let userAnswers = new Array(pgData.length).fill(null);
+
+        const qTextEl = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const pgStatus = document.getElementById('pg-status');
+        const pgWrapper = document.getElementById('pg-wrapper');
+        const quizArea = document.getElementById('pg-quiz-area');
+        const resultArea = document.getElementById('pg-result-area');
+        const btnBack = document.getElementById('btn-back');
+        const btnNext = document.getElementById('btn-next');
+        const gridNav = document.getElementById('grid-nav');
+
+        // Fungsi inisiasi Peta Soal (Grid Angka)
+        function initGridNav() {
+            gridNav.innerHTML = '';
+            for (let i = 0; i < pgData.length; i++) {
+                const btn = document.createElement('button');
+                btn.className = 'grid-btn';
+                btn.id = `grid-btn-${i}`;
+                btn.textContent = i + 1;
+                btn.onclick = () => jumpToQuestion(i);
+                gridNav.appendChild(btn);
+            }
+        }
+
+        // Fungsi memperbarui status warna Peta Soal
+        function updateGridNav() {
+            for (let i = 0; i < pgData.length; i++) {
+                const btn = document.getElementById(`grid-btn-${i}`);
+                btn.className = 'grid-btn';
+                if (userAnswers[i] !== null) btn.classList.add('answered');
+                if (i === currentQIndex) btn.classList.add('active');
+            }
+        }
+
+        function loadQuestion() {
+            const q = pgData[currentQIndex];
+            pgStatus.textContent = `SOAL ${currentQIndex + 1} / 40`;
+            qTextEl.textContent = q.q;
+            optionsContainer.innerHTML = '';
+
+            const abcd = ['A', 'B', 'C', 'D'];
+            
+            q.o.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                if (userAnswers[currentQIndex] === index) {
+                    btn.classList.add('selected');
+                }
+                btn.innerHTML = `<strong>${abcd[index]}.</strong> ${opt}`;
+                btn.onclick = () => selectAnswer(index);
+                optionsContainer.appendChild(btn);
+            });
+
+            btnBack.disabled = currentQIndex === 0;
+            if (currentQIndex === pgData.length - 1) {
+                btnNext.textContent = "SELESAI";
+                btnNext.style.backgroundColor = "var(--cyan)";
+                btnNext.style.color = "var(--black)";
+            } else {
+                btnNext.textContent = "SELANJUTNYA";
+                btnNext.style.backgroundColor = "var(--black)";
+                btnNext.style.color = "var(--yellow)";
+            }
+
+            updateGridNav();
+        }
+
+        function selectAnswer(selectedIndex) {
+            userAnswers[currentQIndex] = selectedIndex;
+            quizArea.style.transform = `rotate(${Math.random() * 2 - 1}deg) translate(5px, 5px)`;
+            setTimeout(() => { quizArea.style.transform = 'none'; }, 100);
+            loadQuestion();
+        }
+
+        function prevPG() {
+            if (currentQIndex > 0) {
+                currentQIndex--;
+                loadQuestion();
+            }
+        }
+
+        function nextPG() {
+            if (currentQIndex < pgData.length - 1) {
+                currentQIndex++;
+                loadQuestion();
+            } else {
+                showPGResult();
+            }
+        }
+
+        function jumpToQuestion(index) {
+            currentQIndex = index;
+            loadQuestion();
+        }
+
+        function showPGResult() {
+            pgWrapper.style.display = 'none';
+            resultArea.style.display = 'block';
+            // Skor tidak lagi ditampilkan di sini
+        }
+
+        function resetPG() {
+            currentQIndex = 0;
+            pgWrapper.style.display = 'block';
+            resultArea.style.display = 'none';
+            loadQuestion();
+        }
+
+        // Inisiasi awal saat halaman dirender
+        initGridNav();
+        loadQuestion();
+    </script>
+</body>
+</html>
